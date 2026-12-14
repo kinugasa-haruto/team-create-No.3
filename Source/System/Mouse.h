@@ -18,6 +18,8 @@ public:
 
 	// 更新
 	void Update();
+	void NewFrame();
+	void EndFrame();
 
 	// ボタン入力状態の取得
 	MouseButton GetButton() const { return buttonState[0]; }
@@ -59,6 +61,10 @@ public:
 	int GetScreenHeight() const { return screenHeight; }
 
 	void SetPosition(float x, float y);
+
+	int GetDeltaX() const;
+
+	int GetDeltaY() const;
 
 private:
 	MouseButton		buttonState[2] = { 0 };

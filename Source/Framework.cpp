@@ -58,13 +58,15 @@ Framework::~Framework()
 void Framework::Update(float elapsedTime)
 {
 	// インプット更新処理
-	Input::Instance().Update();
+	Input::Instance().NewFrame();
 
 	// IMGUIフレーム開始処理	
 	ImGuiRenderer::NewFrame();
 
 	// シーン更新処理
 	SceneManager::Instance().Update(elapsedTime);
+
+	Input::Instance().EndFrame();
 }
 
 // 描画処理

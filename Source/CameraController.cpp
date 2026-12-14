@@ -8,12 +8,11 @@
 void CameraController::Update(float elapsedTime)
 {	
 
-	// IMGUIのマウス入力値を使ってカメラ移動する
-	ImGuiIO io = ImGui::GetIO();
-
 	// マウスカーソルの移動量を求める
-	float ax = io.MouseDelta.x * sens;
-	float ay = io.MouseDelta.y * sens;
+	dx = Input::Instance().GetMouse().GetDeltaX();
+	dy = Input::Instance().GetMouse().GetDeltaY();
+	float ax = dx * sens;
+	float ay = dy * sens;
 
 	// カメラの回転速度
 	float speed = rollSpeed * elapsedTime;
@@ -53,7 +52,7 @@ void CameraController::Update(float elapsedTime)
 	}
 
 	// カーソル表示
-	/*if (sCursor)
+	if (sCursor)
 	{
 		while (ShowCursor(TRUE) < 0)
 		{
@@ -66,8 +65,9 @@ void CameraController::Update(float elapsedTime)
 		{
 			ShowCursor(FALSE);
 		}
-		Input::Instance().GetMouse().SetPosition(SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 0.5f);
-	}*/
+		Input::Instance().GetMouse().SetPosition(static_cast<float>(SCREEN_WIDTH) * 0.5f, static_cast<float>(SCREEN_HEIGHT) * 0.5f);
+	}
+
 }
 
 
@@ -75,5 +75,7 @@ void CameraController::Update(float elapsedTime)
 void CameraController::DrawDebugGui()
 {
 	ImGui::Text("Mouse Settings");
-	ImGui::SliderFloat("sensvility", &sens, 0, 0.5f);
+	ImGui::SliderFloat("sensvility", &sens, 0, 1.0f);
+
+	
 }

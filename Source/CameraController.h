@@ -24,6 +24,8 @@ private:
 	float sens = 0.04f;
 	BOOL sCursor = FALSE;
 
+	float dx, dy;
+
 	float maxAngleX = DirectX::XMConvertToRadians(45);
 	float minAngleX = DirectX::XMConvertToRadians(-45);
 };

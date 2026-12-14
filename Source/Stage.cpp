@@ -4,7 +4,7 @@
 Stage::Stage()
 {
 	// ステージモデルを読み込み
-	model = new Model("Data/Model/Stage/ExampleStage.mdl");
+	model = new Model("Data/Model/TestField/field_sample.mdl");
 }
 
 Stage::~Stage()

@@ -23,7 +23,8 @@ public:
 	void Initialize(HWND hWnd);
 
 	// 更新処理
-	void Update();
+	void NewFrame();
+	void EndFrame();
 
 	// ゲームパッド取得
 	GamePad& GetGamePad() { return *gamePad; }

@@ -8,8 +8,10 @@ void Input::Initialize(HWND hWnd)
 }
 
 // XVˆ—
-void Input::Update()
-{
+void Input::NewFrame() {
 	gamePad->Update();
-	mouse->Update();
+	mouse->NewFrame();
+}
+void Input::EndFrame() {
+	mouse->EndFrame();
 }

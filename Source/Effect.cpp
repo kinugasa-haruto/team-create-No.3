@@ -22,6 +22,8 @@ Effect::Effect(const char* filename)
 	effekseerEffect = Effekseer::Effect::Create(effekseerManager, (EFK_CHAR*)utf16Filename);
 }
 
+
+
 // çƒê∂
 Effekseer::Handle Effect::Play(const DirectX::XMFLOAT3& position, float scale)
 {
