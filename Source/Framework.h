@@ -3,6 +3,9 @@
 #include <windows.h>
 #include "System/HighResolutionTimer.h"
 
+const LONG SCREEN_WIDTH = 1280;
+const LONG SCREEN_HEIGHT = 720;
+
 class Framework
 {
 public:

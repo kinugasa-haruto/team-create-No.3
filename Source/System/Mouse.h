@@ -58,6 +58,8 @@ public:
 	// ƒXƒNƒŠ[ƒ“‚‚³æ“¾
 	int GetScreenHeight() const { return screenHeight; }
 
+	void SetPosition(float x, float y);
+
 private:
 	MouseButton		buttonState[2] = { 0 };
 	MouseButton		buttonDown = 0;
