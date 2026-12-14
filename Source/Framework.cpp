@@ -7,16 +7,21 @@
 #include "System/Graphics.h"
 #include "System/ImGuiRenderer.h"
 #include "SceneGame.h"
+#include "SceneTitle.h"
+#include "SceneManager.h"
+#include "EffectManager.h"
+#include "System/Audio.h"
 
 // 垂直同期間隔設定
 static const int syncInterval = 1;
-
-static SceneGame sceneGame;
 
 // コンストラクタ
 Framework::Framework(HWND hWnd)
 	: hWnd(hWnd)
 {
+	// オーディオ初期化
+	Audio::Instance().Initialize();
+
 	// インプット初期化
 	Input::Instance().Initialize(hWnd);
 
@@ -26,18 +31,27 @@ Framework::Framework(HWND hWnd)
 	// IMGUI初期化
 	ImGuiRenderer::Initialize(hWnd, Graphics::Instance().GetDevice(), Graphics::Instance().GetDeviceContext());
 
+	// エフェクトマネージャー初期化
+	EffectManager::Instance().Initialize();
+
 	// シーン初期化
-	sceneGame.Initialize();
+	SceneManager::Instance().ChangeScene(new SceneTitle);
 }
 
 // デストラクタ
 Framework::~Framework()
 {
 	// シーン終了化
-	sceneGame.Finalize();
+	SceneManager::Instance().Clear();
+
+	// エフェクトマネージャー終了化
+	EffectManager::Instance().Finalize();
 
 	// IMGUI終了化
 	ImGuiRenderer::Finalize();
+
+	// オーディオ終了化
+	Audio::Instance().Finalize();
 }
 
 // 更新処理
@@ -50,12 +64,16 @@ void Framework::Update(float elapsedTime)
 	ImGuiRenderer::NewFrame();
 
 	// シーン更新処理
-	sceneGame.Update(elapsedTime);
+	SceneManager::Instance().Update(elapsedTime);
 }
 
 // 描画処理
 void Framework::Render(float elapsedTime)
 {
+	// 別スレッド中にデバイスコンテキストが使われていた場合に
+	// 同時アクセスしないように排他制御する
+	std::lock_guard<std::mutex> lock(Graphics::Instance().GetMutex());
+
 	ID3D11DeviceContext* dc = Graphics::Instance().GetDeviceContext();
 
 	// 画面クリア
@@ -65,10 +83,10 @@ void Framework::Render(float elapsedTime)
 	Graphics::Instance().SetRenderTargets();
 
 	// シーン描画処理
-	sceneGame.Render();
+	SceneManager::Instance().Render();
 
 	// シーンGUI描画処理
-	sceneGame.DrawGUI();
+	SceneManager::Instance().DrawGUI();
 
 #if 0
 	// IMGUIデモウインドウ描画（IMGUI機能テスト用）

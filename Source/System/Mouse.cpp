@@ -1,4 +1,7 @@
 #include "System/Mouse.h"
+#include "GamePad.h"
+#include "System/Input.h"
+
 
 static const int KeyMap[] =
 {
@@ -20,6 +23,7 @@ Mouse::Mouse(HWND hWnd)
 // 更新
 void Mouse::Update()
 {
+
 	// スイッチ情報
 	MouseButton newButtonState = 0;
 
@@ -60,4 +64,15 @@ void Mouse::Update()
 	positionY[1] = positionY[0];
 	positionX[0] = (LONG)(cursor.x / static_cast<float>(viewportW) * static_cast<float>(screenW));
 	positionY[0] = (LONG)(cursor.y / static_cast<float>(viewportH) * static_cast<float>(screenH));
+}
+
+void Mouse::SetPosition(float x, float y)
+{
+	POINT p;
+	p.x = static_cast<LONG>(x);
+	p.y = static_cast<LONG>(y);
+	positionX[0] = x;
+	positionY[0] = y;
+	::ScreenToClient(hWnd, &p);
+	SetCursorPos(p.x, p.y);
 }
